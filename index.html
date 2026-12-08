@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediLink Health | Security Operations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">✚</div>
+      <p class="eyebrow">HEALTHCARE SECURITY PLATFORM</p>
+      <h1>MediLink Health</h1>
+      <p class="muted">Secure operations demo portal</p>
+      <form id="loginForm">
+        <label>Email address</label>
+        <input id="loginEmail" type="email" placeholder="admin@medilink.com" required>
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter demo password" required>
+        <button class="primary full" type="submit">Sign in to dashboard</button>
+      </form>
+      <p class="demo-hint">Demo login: admin@medilink.com / admin123</p>
+      <p id="loginError" class="error"></p>
+      <p class="tiny muted">Demonstration only. Do not enter real patient information.</p>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark small">✚</div>
+        <div><strong>MediLink</strong><span>SECURITY CENTER</span></div>
+      </div>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="navigation">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Overview</button>
+        <button class="nav-link" data-page="patients"><span>♙</span> Patients</button>
+        <button class="nav-link" data-page="hospitals"><span>⌂</span> Hospitals & Labs</button>
+        <button class="nav-link" data-page="alerts"><span>⚑</span> Security Alerts</button>
+        <button class="nav-link" data-page="incidents"><span>◉</span> Incidents</button>
+        <button class="nav-link" data-page="vendors"><span>⌁</span> Vendor Access</button>
+        <button class="nav-link" data-page="resilience"><span>⟳</span> Resilience Lab</button>
+        <button class="nav-link" data-page="reports"><span>▤</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-box"><span class="pulse"></span><div><b>Demo environment</b><small>Local browser only</small></div></div>
+        <button id="logoutBtn" class="logout">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="pageEyebrow">MEDILINK / WORKSPACE</p><h2 id="pageTitle">Overview</h2></div>
+        <div class="top-actions"><span class="status-pill"><i></i> Systems demo online</span><div class="avatar">A</div><div><b>Administrator</b><small>Security team</small></div></div>
+      </header>
+      <div class="notice"><b>Training demo:</b> All records are fictional and stored in this browser. This is not a production healthcare system.</div>
+
+      <section id="page-dashboard" class="page active">
+        <div class="welcome-row"><div><h3>Good day, Administrator</h3><p class="muted">Here is your security and operations summary.</p></div><span class="date-chip" id="todayDate"></span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Patients (demo)</span><span class="stat-icon blue">♙</span></div><strong id="patientCount">0</strong><small>Sample records only</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Hospitals</span><span class="stat-icon purple">⌂</span></div><strong>6</strong><small>Network locations</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Diagnostic labs</span><span class="stat-icon teal">⚕</span></div><strong>14</strong><small>Connected facilities</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Open alerts</span><span class="stat-icon orange">⚑</span></div><strong id="openAlertCount">0</strong><small>Needs review</small></article>
+        </div>
+        <div class="two-col">
+          <article class="panel"><div class="panel-heading"><div><h3>Security posture</h3><p class="muted">Illustrative control status</p></div><span class="tag green">Demo view</span></div>
+            <div class="posture-row"><span>Identity & access</span><b>Good</b></div><div class="meter"><i style="width:82%"></i></div>
+            <div class="posture-row"><span>Network segmentation</span><b>Planned</b></div><div class="meter purple-meter"><i style="width:68%"></i></div>
+            <div class="posture-row"><span>Backup readiness</span><b>Review</b></div><div class="meter orange-meter"><i style="width:55%"></i></div>
+            <p class="tiny muted">Scores are illustrative and are not the result of a real security audit.</p>
+          </article>
+          <article class="panel"><div class="panel-heading"><div><h3>Recent activity</h3><p class="muted">Latest demo events</p></div></div><div id="recentActivity" class="activity-list"></div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h3>Risk snapshot</h3><p class="muted">Example risks from the assignment scenario</p></div></div>
+          <div class="risk-grid"><div class="risk-item"><span class="risk-dot high"></span><div><b>Phishing against staff</b><small>High likelihood · High impact</small></div><span class="risk-level high-text">HIGH</span></div>
+          <div class="risk-item"><span class="risk-dot high"></span><div><b>SQL errors in appointment module</b><small>Medium likelihood · High impact</small></div><span class="risk-level high-text">HIGH</span></div>
+          <div class="risk-item"><span class="risk-dot medium"></span><div><b>Portal traffic flood</b><small>Medium likelihood · Medium impact</small></div><span class="risk-level medium-text">MEDIUM</span></div>
+          <div class="risk-item"><span class="risk-dot medium"></span><div><b>Third-party remote access</b><small>Medium likelihood · High impact</small></div><span class="risk-level medium-text">HIGH</span></div></div>
+        </article>
+      </section>
+
+      <section id="page-patients" class="page">
+        <div class="section-intro"><div><h3>Patient directory</h3><p class="muted">Manage fictional patient records for the interface demonstration.</p></div><button class="primary" id="showPatientForm">＋ Add patient</button></div>
+        <div id="patientFormWrap" class="panel hidden"><div class="panel-heading"><h3>Add a patient record</h3><button class="icon-button" id="closePatientForm">✕</button></div>
+          <form id="patientForm" class="form-grid"><div><label>Full name</label><input id="pName" required placeholder="e.g. Ali Khan"></div><div><label>Email</label><input id="pEmail" type="email" required placeholder="name@example.com"></div><div><label>Phone</label><input id="pPhone" required placeholder="0300 0000000"></div><div><label>Age</label><input id="pAge" type="number" min="0" max="120" required placeholder="25"></div><div class="form-actions"><button class="primary" type="submit">Save patient</button><button class="secondary" type="button" id="cancelPatient">Cancel</button></div></form>
+        </div>
+        <article class="panel"><div class="toolbar"><div><h3>All patients</h3><p class="muted" id="patientTotalLabel">0 records</p></div><input id="patientSearch" class="search" placeholder="Search by name or patient ID..."></div>
+          <div class="table-wrap"><table><thead><tr><th>Patient ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Age</th><th>Action</th></tr></thead><tbody id="patientTable"></tbody></table></div>
+        </article>
+      </section>
+
+      <section id="page-hospitals" class="page">
+        <div class="section-intro"><div><h3>Hospitals & diagnostic labs</h3><p class="muted">Facility inventory for the six-hospital, fourteen-lab network.</p></div><span class="tag blue">20 facilities</span></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><span>Hospitals</span><strong>6</strong><small>Fictional directory</small></article><article class="stat-card"><span>Diagnostic labs</span><strong>14</strong><small>Fictional directory</small></article><article class="stat-card"><span>IoT device zones</span><strong>6</strong><small>One per hospital</small></article></div>
+        <article class="panel"><div class="panel-heading"><div><h3>Facility directory</h3><p class="muted">Sample names and locations</p></div><input id="facilitySearch" class="search" placeholder="Search facilities..."></div><div id="facilityGrid" class="facility-grid"></div></article>
+        <article class="panel"><h3>Recommended network separation</h3><div class="architecture"><div class="arch-box public">Patient portal & mobile app</div><div class="arch-arrow">↓ HTTPS / WAF</div><div class="arch-box app">Application zone · API gateway</div><div class="arch-arrow">↓ Restricted service access</div><div class="arch-split"><div class="arch-box data">Patient SQL database<br><small>Private subnet · encrypted</small></div><div class="arch-box iot">Medical IoT network<br><small>Isolated VLAN · allowlisted flows</small></div><div class="arch-box admin">Admin & vendor zone<br><small>MFA · just-in-time access</small></div></div><p class="tiny muted">Conceptual diagram only. Clinical device traffic must be validated with biomedical and clinical teams before any change.</p></div></article>
+      </section>
+
+      <section id="page-alerts" class="page">
+        <div class="section-intro"><div><h3>Security alerts</h3><p class="muted">Review and resolve sample events from the scenario.</p></div><button class="secondary" id="addAlertBtn">＋ Add demo alert</button></div>
+        <article class="panel"><div class="toolbar"><div><h3>Alert queue</h3><p class="muted">Mark alerts as reviewed when investigated.</p></div><select id="alertFilter"><option value="all">All alerts</option><option value="Open">Open only</option><option value="Reviewed">Reviewed</option></select></div><div class="table-wrap"><table><thead><tr><th>Alert</th><th>Category</th><th>Severity</th><th>Time</th><th>Status</th><th>Action</th></tr></thead><tbody id="alertTable"></tbody></table></div></article>
+      </section>
+
+      <section id="page-incidents" class="page">
+        <div class="section-intro"><div><h3>Incident response center</h3><p class="muted">Track response actions for a simulated ransomware double-extortion incident.</p></div><span class="tag orange">Exercise scenario</span></div>
+        <article class="panel"><div class="panel-heading"><div><h3>Incident IR-2026-001</h3><p class="muted">Suspected ransomware and possible data exposure · Simulation</p></div><span class="tag orange">Under investigation</span></div>
+          <div class="incident-progress"><div class="step done"><i>✓</i><b>Detect</b><small>Alert received</small></div><div class="step done"><i>✓</i><b>Contain</b><small>Isolate affected systems</small></div><div class="step current"><i>3</i><b>Investigate</b><small>Validate scope and evidence</small></div><div class="step"><i>4</i><b>Recover</b><small>Restore clean systems</small></div><div class="step"><i>5</i><b>Review</b><small>Lessons learned</small></div></div>
+          <h4>Response checklist</h4><div id="incidentChecklist" class="checklist"></div>
+          <div class="callout"><b>Ransom-payment decision:</b> Do not make a rushed payment. Preserve evidence, involve legal counsel and leadership, assess patient safety and recovery options, and follow applicable law and regulator guidance. Payment does not guarantee data deletion or recovery.</div>
+        </article>
+        <article class="panel"><h3>Stakeholder communication plan</h3><div class="communication-grid"><div><b>Clinical leadership</b><p>Share service impact and safe downtime procedures.</p></div><div><b>Patients</b><p>Provide clear, verified updates if their information or care is affected.</p></div><div><b>Legal & regulators</b><p>Assess notification duties under applicable Pakistani law and contracts.</p></div><div><b>IT & MSP</b><p>Coordinate containment, evidence preservation and recovery.</p></div></div></article>
+      </section>
+
+      <section id="page-vendors" class="page">
+        <div class="section-intro"><div><h3>Vendor access management</h3><p class="muted">Demonstrate time-limited third-party access approval and session records.</p></div><span class="tag blue">JIT access</span></div>
+        <div class="two-col">
+          <article class="panel"><h3>Request temporary access</h3><form id="vendorForm" class="stack-form"><label>Vendor / technician name</label><input id="vendorName" required placeholder="Example: Support Engineer"><label>Reason for access</label><input id="vendorReason" required placeholder="Explain the maintenance task"><label>Access duration</label><select id="vendorDuration"><option value="1 hour">1 hour</option><option value="2 hours">2 hours</option><option value="4 hours">4 hours</option></select><label>Target system</label><select id="vendorTarget"><option>Application server</option><option>Database support gateway</option><option>Hospital network gateway</option></select><button class="primary" type="submit">Submit access request</button></form></article>
+          <article class="panel"><h3>Vendor access rules</h3><ul class="rule-list"><li>MFA must be enabled before access.</li><li>Approve only a named person and defined task.</li><li>Grant just-in-time access for the shortest period.</li><li>Use a monitored jump server; do not expose admin ports publicly.</li><li>Record session metadata and administrator actions.</li><li>Revoke access automatically when the approved window ends.</li></ul></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h3>Access requests & audit log</h3><p class="muted">Approve or reject simulated requests.</p></div></div><div class="table-wrap"><table><thead><tr><th>Vendor</th><th>Purpose</th><th>Target</th><th>Duration</th><th>Status</th><th>Action</th></tr></thead><tbody id="vendorTable"></tbody></table></div></article>
+      </section>
+
+      <section id="page-resilience" class="page">
+        <div class="section-intro"><div><h3>Resilience lab</h3><p class="muted">Safe local simulations for rate limiting and file integrity.</p></div><span class="tag green">Local simulation</span></div>
+        <div class="two-col">
+          <article class="panel"><h3>Rate-limit simulator</h3><p class="muted">Click the button repeatedly to simulate requests to a protected demo endpoint.</p><div class="limit-display"><strong id="requestCount">0</strong><span>requests in this test window</span></div><div class="meter"><i id="requestMeter" style="width:0%"></i></div><p id="rateMessage" class="result-message">Ready for test requests.</p><div class="button-row"><button id="sendRequest" class="primary">Send demo request</button><button id="resetRequests" class="secondary">Reset test</button></div><p class="tiny muted">Demo rule: allow up to 5 requests in a short test window; later requests are blocked. This does not generate network traffic.</p></article>
+          <article class="panel"><h3>File integrity checker</h3><p class="muted">Choose a sample file to calculate its SHA-256 hash in your browser.</p><input type="file" id="integrityFile"><button id="hashFile" class="primary full-gap">Calculate SHA-256</button><div class="hash-result"><label>File hash</label><code id="hashOutput">No file selected</code></div><button id="saveHash" class="secondary full-gap" disabled>Save baseline hash</button><p id="integrityMessage" class="result-message">A baseline can be compared with a later file copy.</p></article>
+        </div>
+        <article class="panel"><h3>Backup and recovery design</h3><div class="backup-grid"><div><b>3</b><span>Copies of critical data</span></div><div><b>2</b><span>Different storage types</span></div><div><b>1</b><span>Offline / immutable copy</span></div><div><b>0</b><span>Unverified restore assumptions</span></div></div><p class="muted">Maintain encrypted, access-controlled, immutable backups; monitor backup jobs; test restoration regularly; document recovery time and recovery point objectives with clinical owners.</p></article>
+        <article class="panel"><h3>SQL injection prevention (safe learning view)</h3><p class="muted">The assignment requires a vulnerable-vs-fixed comparison. This page explains the safe coding difference without attacking a real system.</p><div class="code-compare"><div><span class="tag orange">Avoid</span><h4>Unsafe pattern</h4><code>query = "SELECT * FROM users WHERE email = '" + email + "'";</code><p>Combining raw user input into SQL can change the meaning of a query.</p></div><div><span class="tag green">Use</span><h4>Parameterized query</h4><code>SELECT * FROM users WHERE email = ?</code><p>Pass the email separately as a parameter; also validate input and use a least-privilege database account.</p></div></div><p class="tiny muted">Use only a local isolated lab with fictional data for any practical vulnerability demonstration.</p></article>
+      </section>
+
+      <section id="page-reports" class="page">
+        <div class="section-intro"><div><h3>Reports & project evaluation</h3><p class="muted">Assignment-ready summary of recommended controls and design trade-offs.</p></div><button class="primary" id="printReport">Print / Save PDF</button></div>
+        <article class="panel"><h3>Architecture comparison</h3><div class="table-wrap"><table><thead><tr><th>Criteria</th><th>Option A: Basic perimeter</th><th>Option B: Layered / segmented (recommended)</th></tr></thead><tbody><tr><td>Cost</td><td>Lower initial cost</td><td>Moderate, phased within PKR 40m target</td></tr><tr><td>Security</td><td>Limited internal separation</td><td>Defense in depth, private database, isolated IoT</td></tr><tr><td>Usability</td><td>Simple, but weak access controls</td><td>MFA with emergency clinical workflow</td></tr><tr><td>Clinical impact</td><td>Higher risk of lateral movement</td><td>Change windows and clinical validation protect uptime</td></tr></tbody></table></div><span class="tag green">Recommended: Option B</span></article>
+        <article class="panel"><h3>Proposed PKR 40 million budget</h3><div class="budget-list"><div><span>Network segmentation & secure gateways</span><b>PKR 9.0m</b><i style="width:90%"></i></div><div><span>Endpoint, email & identity security</span><b>PKR 8.0m</b><i style="width:80%"></i></div><div><span>Cloud, database & application security</span><b>PKR 7.0m</b><i style="width:70%"></i></div><div><span>Monitoring, logging & incident response</span><b>PKR 6.0m</b><i style="width:60%"></i></div><div><span>Backup, recovery & resilience</span><b>PKR 6.0m</b><i style="width:60%"></i></div><div><span>Training, audit & contingency</span><b>PKR 4.0m</b><i style="width:40%"></i></div></div><p class="tiny muted">Illustrative allocation totaling PKR 40 million; validate with vendor quotations and detailed requirements.</p></article>
+        <article class="panel"><h3>12-week implementation roadmap</h3><div class="roadmap"><div><b>Weeks 1–2</b><span>Asset inventory, risk assessment, clinical stakeholder workshops</span></div><div><b>Weeks 3–4</b><span>Identity controls, email protection, cloud baseline and logging</span></div><div><b>Weeks 5–7</b><span>Network segmentation, IoT isolation design and vendor gateway</span></div><div><b>Weeks 8–9</b><span>Application security, rate limiting, database hardening</span></div><div><b>Weeks 10–11</b><span>Backup restoration test, incident exercise and staff training</span></div><div><b>Week 12</b><span>Audit, evidence collection, handover and board presentation</span></div></div></article>
+        <article class="panel"><h3>Standards and compliance alignment</h3><p>Use ISO/IEC 27001 as an information-security management framework and NIST Cybersecurity Framework to organize Govern, Identify, Protect, Detect, Respond and Recover activities. Obtain legal review of applicable Pakistani privacy, healthcare, contractual and cybercrime obligations; do not assume one standard alone establishes legal compliance.</p></article>
+      </section>
+      <footer>© 2026 MediLink Health · Academic demonstration interface · Fictional data only</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
